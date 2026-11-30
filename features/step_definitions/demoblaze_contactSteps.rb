@@ -124,9 +124,8 @@ Given('I am on the Demoblaze home page') do
 
 end
 
-When('I open the contact form') do
-  click_link("Contact")
-
+When(/^I open the contact form(?: again)?$/) do
+  click_link('Contact', exact: true)
 end
 
 Then('I can see the contact window') do
@@ -154,17 +153,6 @@ When('I write my name as {string}') do |name|
 
 end
 
-When('I close the window') do
-  find(:xpath, "//div[@id='exampleModal']//button[text()='Close']", wait: 10).click
-  sleep 1
-
-end
-
-When('I open the contact form again') do
-  click_link("Contact")
-
-end
-
 Then('my name should still be {string}') do |expected_name|
   actual_name = find(:css, '#recipient-name', wait: 10).value
   expect(actual_name).to eq(expected_name)
@@ -176,10 +164,15 @@ When('I write my email as {string}') do |email|
 
 end
 
-When('I close the window using the X button') do
-  find(:xpath, "//div[@id='exampleModal']//button[@class='close']", wait: 10).click
-  sleep 1
-
+When(/^I close the window(?: using the (X) button)?$/) do |close_icon|
+  within(find_open_modal('#exampleModal')) do
+    if close_icon
+      find('button.close').click
+    else
+      click_button('Close', exact: true)
+    end
+  end
+  expect(page).to have_no_css('#exampleModal')
 end
 
 Then('my email should still be {string}') do |expected_email|

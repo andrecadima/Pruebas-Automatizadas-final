@@ -126,11 +126,7 @@ end
 
 Then('the about us video source should be loaded') do
   within('#videoModal') do
-    video = find('video', wait: 10)
-    src = video[:src]
-
-    expect(src).not_to be_nil
-    expect(src).not_to eq('')
+    expect(page).to have_css('video[src]:not([src=""])', visible: :all)
   end
 end
 
