@@ -2,7 +2,7 @@ Feature: Demoblaze complete purchase flow
 
         Background:
             Given I browse to Demoblaze page
-              And I am logged in with a registered user
+              And I am logged in with a new Demoblaze test account
 
         @smoke @smoke_test_purchase_complete
         Scenario: Complete a successful purchase order

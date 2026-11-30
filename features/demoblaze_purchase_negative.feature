@@ -5,7 +5,7 @@ Feature: Demoblaze negative purchase form validations
 
         Background:
             Given I browse to Demoblaze page
-              And I am logged in with a registered user
+              And I am logged in with a new Demoblaze test account
               And I start with an empty Demoblaze cart
 
         @negative_purchase_validation

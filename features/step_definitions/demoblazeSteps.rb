@@ -93,14 +93,11 @@ Then('the welcome message should show the registered username') do
 end
 
 Given('I am logged in with a registered user') do
-  username, password = test_account
-  click_link('Log in')
-  within('#logInModal') do
-    find('#loginusername').set(username)
-    find('#loginpassword').set(password)
-    click_button('Log in')
-  end
-  expect(page).to have_css('#nameofuser', exact_text: "Welcome #{username}")
+  log_in_to_test_account(test_account)
+end
+
+Given('I am logged in with a new Demoblaze test account') do
+  log_in_to_test_account(register_test_account)
 end
 
 # ============ ABOUT US STEPS ============
@@ -245,16 +242,16 @@ end
 
 Given('I start with an empty Demoblaze cart') do
   visit('/cart.html')
-  begin
-    while true
-      find(:xpath, "//tbody[@id='tbodyid']//a[text()='Delete']", wait: 5).click
-      sleep 2
-    end
-  rescue
-
+  # Demoblaze fills the cart asynchronously, even when the cart is empty.
+  wait = Selenium::WebDriver::Wait.new(timeout: Capybara.default_max_wait_time, message: 'The cart did not finish loading')
+  wait.until do
+    page.evaluate_script(<<~JS)
+      window.jQuery && jQuery.active === 0 &&
+        performance.getEntriesByType('resource').some(entry => new URL(entry.name).pathname === '/viewcart')
+    JS
   end
+  expect(page).to have_no_css('#tbodyid tr')
   visit('/')
-
 end
 
 Then('the about us modal should contain a {string} button') do |button_text|

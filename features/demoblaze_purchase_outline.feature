@@ -5,7 +5,7 @@ Feature: Demoblaze purchase with different customer data
 
         Background:
             Given I browse to Demoblaze page
-              And I am logged in with a registered user
+              And I am logged in with a new Demoblaze test account
               And I start with an empty Demoblaze cart
 
         @purchase_with_multiple_customer_data

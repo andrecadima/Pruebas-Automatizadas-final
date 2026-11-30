@@ -40,15 +40,5 @@ Then('I should not see the product {string} in the cart') do |product_name|
 end
 
 Given('my shopping cart is empty') do
-  visit('/cart.html')
-  begin
-    while true
-      find(:xpath, "//tbody[@id='tbodyid']//a[text()='Delete']").click
-      sleep 2
-    end
-  rescue
-
-  end
-  visit('/')
-
+  step 'I start with an empty Demoblaze cart'
 end

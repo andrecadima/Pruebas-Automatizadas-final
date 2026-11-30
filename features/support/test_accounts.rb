@@ -25,6 +25,17 @@ module DemoblazeTestAccounts
     expect(page).to have_no_css('#signInModal')
     [username, password]
   end
+
+  def log_in_to_test_account(account)
+    username, password = account
+    click_link('Log in')
+    within('#logInModal') do
+      find('#loginusername').set(username)
+      find('#loginpassword').set(password)
+      click_button('Log in')
+    end
+    expect(page).to have_css('#nameofuser', exact_text: "Welcome #{username}")
+  end
 end
 
 World(DemoblazeTestAccounts)
