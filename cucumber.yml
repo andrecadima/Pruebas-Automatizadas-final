@@ -1,0 +1,3 @@
+default: --publish-quiet --format progress
+smoke: --publish-quiet --tags @smoke --format progress --format html --out reports/smoke.html
+regression: --publish-quiet --format progress --format html --out reports/regression.html
