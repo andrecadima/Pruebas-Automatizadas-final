@@ -1,0 +1,8 @@
+/.bundle/
+/vendor/bundle/
+/.env
+/.env.local
+/reports/*
+!/reports/.gitkeep
+/screenshot_*.png
+/screenshot_*.html
