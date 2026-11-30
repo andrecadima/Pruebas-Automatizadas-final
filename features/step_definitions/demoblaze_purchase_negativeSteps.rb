@@ -53,16 +53,7 @@ When('I open the cart page for negative purchase test') do
 end
 
 Then('the cart should display {string} for negative purchase test') do |product_name|
-  cart_text = find(:css, '#tbodyid', wait: 10).text
-
-
-
-
-  unless cart_text.include?(product_name)
-    raise "Product not found in cart. Expected: #{product_name}. Cart content: #{cart_text}"
-  end
-
-
+  expect(page).to have_css('#tbodyid td', exact_text: product_name)
 end
 
 When('I click the Place Order button for negative purchase test') do
