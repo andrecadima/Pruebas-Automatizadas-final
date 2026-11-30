@@ -14,6 +14,11 @@ Then('the place order modal should be displayed') do
 
 end
 
+When('I close the purchase form') do
+  within('#orderModal') { click_button('Close') }
+  expect(page).to have_no_css('#orderModal')
+end
+
 When('I fill in the purchase form with:') do |table|
   data = table.rows_hash
 
