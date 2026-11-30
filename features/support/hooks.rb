@@ -17,8 +17,5 @@ After do |scenario|
     save_page("#{evidence}.html")
   end
 rescue StandardError => error
-  warn "Could not save failure evidence (#{error.class}): #{error.message}"
-ensure
-  # Starting a new browser also resets browser storage between scenarios.
-  Capybara.current_session.driver.quit
+  warn "Could not save failure evidence (#{error.class})"
 end
