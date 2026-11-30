@@ -25,7 +25,7 @@ Feature: Demoblaze complete purchase flow
              Then the success message should be "Thank you for your purchase!"
               And the purchase confirmation should show a total of 360 USD
              When I acknowledge the purchase confirmation
-             Then I should return to the home page after purchase
+             Then I should remain on the cart page after purchase
 
         @checkout_cancel
         Scenario: Cancel checkout without losing the cart

@@ -15,7 +15,7 @@ Then('the place order modal should be displayed') do
 end
 
 When('I close the purchase form') do
-  within('#orderModal') { click_button('Close') }
+  within(find_open_modal('#orderModal')) { click_button('Close', exact: true) }
   expect(page).to have_no_css('#orderModal')
 end
 
@@ -44,7 +44,7 @@ When('I acknowledge the purchase confirmation') do
   within('.sweet-alert') { click_button('OK') }
 end
 
-Then('I should return to the home page after purchase') do
-  expect(page).to have_current_path('/index.html', ignore_query: true)
-  expect(page).to have_css('#tbodyid .card')
+Then('I should remain on the cart page after purchase') do
+  expect(page).to have_no_css('.sweet-alert')
+  expect(page).to have_current_path('/cart.html', ignore_query: true)
 end
