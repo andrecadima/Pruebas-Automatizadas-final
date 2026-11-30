@@ -1,0 +1,7 @@
+/.bundle/
+/vendor/bundle/
+/.env
+/.env.local
+/reports/
+/screenshot_*.png
+/screenshot_*.html
