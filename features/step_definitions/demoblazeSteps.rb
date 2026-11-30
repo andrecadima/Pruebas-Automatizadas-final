@@ -28,27 +28,31 @@ end
 
 # NUEVOS STEPS PARA REGISTRO CON DATOS ALEATORIOS
 When('I enter a new random username in the sign up username field') do
-  @random_user = "test_user_#{Time.now.to_i}"
+  @random_user = "qa_sprint_#{SecureRandom.hex(8)}"
   find(:css, '#sign-username', wait: 10).set(@random_user)
 
 end
 
 When('I enter a new random password in the sign up password field') do
-  @random_password = "pass_#{Time.now.to_i}"
+  @random_password = SecureRandom.hex(16)
   find(:css, '#sign-password', wait: 10).set(@random_password)
 
 end
 
+Given('I have a registered Demoblaze test account') do
+  test_account
+end
+
 When('I enter the registered username in the log in username field') do
-  find(:css, '#loginusername', wait: 10).set(ENV['DEMOBLAZE_USER'])
+  find('#loginusername').set(test_account.first)
 end
 
 When('I enter the registered password in the log in password field') do
-  find(:css, '#loginpassword', wait: 10).set(ENV['DEMOBLAZE_PASSWORD'])
+  find('#loginpassword').set(test_account.last)
 end
 
 When('I click on the {string} button in the pop up') do |button_text|
-  find(:xpath, "//button[text()='#{button_text}']", wait: 10).click
+  click_button(button_text, exact: true)
 end
 
 When('I accept the alert') do
@@ -78,35 +82,18 @@ Then('the alert message should be {string}') do |expected_message|
 end
 
 Then('the welcome message should show the registered username') do
-  expected_message = "Welcome #{ENV['DEMOBLAZE_USER']}"
-
-  welcome_element = find(:css, '#nameofuser', wait: 10)
-  actual_message = welcome_element.text
-
-
-
-  if actual_message != expected_message
-    raise "Welcome message is wrong. Expected: #{expected_message} Actual: #{actual_message}"
-  end
+  expect(page).to have_css('#nameofuser', exact_text: "Welcome #{test_account.first}")
 end
 
 Given('I am logged in with a registered user') do
-  click_link("Log in")
-
-  find(:css, '#loginusername', wait: 10).set(ENV['DEMOBLAZE_USER'])
-  find(:css, '#loginpassword', wait: 10).set(ENV['DEMOBLAZE_PASSWORD'])
-
-  find(:xpath, "//button[text()='Log in']", wait: 10).click
-
-  expected_message = "Welcome #{ENV['DEMOBLAZE_USER']}"
-  welcome_element = find(:css, '#nameofuser', wait: 10)
-  actual_message = welcome_element.text
-
-  if actual_message != expected_message
-    raise "Login failed. Expected: #{expected_message} Actual: #{actual_message}"
+  username, password = test_account
+  click_link('Log in')
+  within('#logInModal') do
+    find('#loginusername').set(username)
+    find('#loginpassword').set(password)
+    click_button('Log in')
   end
-
-
+  expect(page).to have_css('#nameofuser', exact_text: "Welcome #{username}")
 end
 
 # ============ ABOUT US STEPS ============

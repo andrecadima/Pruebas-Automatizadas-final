@@ -16,6 +16,7 @@ Feature: Demoblaze user registration, login and logout
 
   @smoke @demoblaze_signin
   Scenario: Successful sign in in Demoblaze
+    Given I have a registered Demoblaze test account
     When I click on "Log in" option
     And I enter the registered username in the log in username field
     And I enter the registered password in the log in password field
@@ -25,7 +26,7 @@ Feature: Demoblaze user registration, login and logout
   @logout_validation
   Scenario: Successful logout from Demoblaze
     Given I am logged in with a registered user
-    Then the welcome message should be visible before logout
+    And the welcome message should be visible before logout
     When I click on "Log out" option
     Then the Log in option should be visible after logout
     And the Sign up option should be visible after logout
