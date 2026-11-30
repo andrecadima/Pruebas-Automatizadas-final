@@ -6,9 +6,20 @@ Proyecto de Gestión de Calidad de Sistemas de la UCB. Automatización de prueba
 Demoblaze es un sitio web de comercio electrónico de ejemplo usado para pruebas, con una tienda demo de productos que incluye teléfonos, laptops y monitores, alojado en demoblaze.com.
 Sitio demo accesible al público diseñado para practicar automatización de interfaz de usuario, pruebas de rendimiento y flujos de trabajo de QA. Ofrece una tienda sencilla con listados de productos, descripciones, funcionalidad de carrito y navegación básica.
 
+## Objetivo
+
+El objetivo de este proyecto es demostrar la aplicación de técnicas de automatización de pruebas funcionales, BDD, diseño de escenarios de prueba y aseguramiento de calidad de software, permitiendo la ejecución repetible y verificable de pruebas sobre una aplicación web de comercio electrónico.
+
 ## Instalación
 
 Se requiere Ruby 3.0 o superior y Google Chrome. Ejecuta los comandos desde la raíz del repositorio.
+
+Ruby	    3.0+
+Cucumber	Última compatible
+Capybara	Última compatible
+Selenium WebDriver	Última compatible
+Google Chrome	Requerido
+Bundler	2.5.23
 
 ```bash
 gem install bundler -v 2.5.23
