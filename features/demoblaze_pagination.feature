@@ -4,12 +4,11 @@ Feature: Demoblaze product pagination
   So that I can see all available items
 
   Background:
-    Given I am on the Demoblaze home page
-    And I am on the first page of products
+    Given I am on the first page of products
 
   @smoke @smoke_test_pagination_previous
   Scenario: Go back to previous page from the first page
-    Then I see these products on the page:
+    Given I see these products on the page:
       | Samsung galaxy s6   |
       | Nokia lumia 1520    |
       | Nexus 6             |
@@ -33,7 +32,7 @@ Feature: Demoblaze product pagination
 
   @smoke @smoke_test_pagination_next
   Scenario: Go to next page from the first page
-    Then I see these products on the page:
+    Given I see these products on the page:
       | Samsung galaxy s6   |
       | Nokia lumia 1520    |
       | Nexus 6             |

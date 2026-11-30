@@ -1,41 +1,20 @@
 Then('the carousel should be visible') do
-  expect(page).to have_selector('#carouselExampleIndicators', wait: 10)
-
-
+  page.assert_selector('#carouselExampleIndicators')
 end
 
-def current_carousel_image
-  find('#carouselExampleIndicators .carousel-item.active img',
-       visible: :all)[:src]
-end
-
-When('I click the next carousel button') do
-
-  @previous_image = current_carousel_image
-
-  find('.carousel-control-next').click
-
-  sleep 2
-
-
-end
-
-When('I click the previous carousel button') do
-
-  @previous_image = current_carousel_image
-
-  find('.carousel-control-prev').click
-
-  sleep 2
-
-
+When(/^I click the (next|previous) carousel button$/) do |direction|
+  control, offset = direction == 'next' ? ['next', 1] : ['prev', -1]
+  within('#carouselExampleIndicators') do
+    find('.carousel-item.active img').hover
+    images = all('.carousel-item img', minimum: 2, visible: :all).map { |image| image[:src] }
+    active_image = find('.carousel-item.active img')[:src]
+    @expected_carousel_image = images.fetch((images.index(active_image) + offset) % images.length)
+    find("a.carousel-control-#{control}").click
+  end
 end
 
 Then('the carousel image should change') do
-
-  current_image = current_carousel_image
-
-  expect(current_image).not_to eq(@previous_image)
-
-
+  within('#carouselExampleIndicators') do
+    page.assert_selector('.carousel-item.active img') { |image| image[:src] == @expected_carousel_image }
+  end
 end

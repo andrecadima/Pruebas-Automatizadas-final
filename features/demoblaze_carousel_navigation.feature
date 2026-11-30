@@ -13,19 +13,19 @@ Feature: Demoblaze Carousel Navigation
 
         @smoke @carousel_next
         Scenario: Navigate to next carousel image
-             Then the carousel should be visible
+            Given the carousel should be visible
              When I click the next carousel button
              Then the carousel image should change
 
         @carousel_previous
         Scenario: Navigate to previous carousel image
-             Then the carousel should be visible
+            Given the carousel should be visible
              When I click the previous carousel button
              Then the carousel image should change
 
         @carousel_navigation
         Scenario: Navigate carousel forward and backward
-             Then the carousel should be visible
+            Given the carousel should be visible
 
              When I click the next carousel button
              Then the carousel image should change

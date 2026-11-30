@@ -1,7 +1,7 @@
 Feature: Demoblaze user registration, login and logout
   As a demo user
   I want to create an account, log in, and log out
-  So that I can test the full authentication functionality
+  So that I can manage access to my account
 
   Background:
     Given I browse to Demoblaze page
@@ -15,7 +15,7 @@ Feature: Demoblaze user registration, login and logout
     Then the alert message should be "Sign up successful."
 
   @smoke @demoblaze_signin
-  Scenario: Successful sign in in Demoblaze
+  Scenario: Successful sign in to Demoblaze
     Given I have a registered Demoblaze test account
     When I click on "Log in" option
     And I enter the registered username in the log in username field

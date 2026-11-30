@@ -13,6 +13,7 @@ ENV['SE_SKIP_DRIVER_IN_PATH'] ||= 'true'
 
 Capybara.register_driver :selenium_chrome do |app|
   options = Selenium::WebDriver::Chrome::Options.new
+  options.page_load_strategy = :eager
   options.add_argument('--headless=new') unless ENV['HEADLESS'] == '0'
   options.add_argument('--window-size=1400,900')
 

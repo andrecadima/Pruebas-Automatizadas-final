@@ -9,8 +9,8 @@ Feature: Demoblaze add products to cart
 
   @smoke @add_to_cart_single_product
   Scenario Outline: Add a single product to cart
-    When I click on the "<product>" product
-    Then the product detail page should be displayed for "<product>"
+    Given I click on the "<product>" product
+    And the product detail page should be displayed for "<product>"
     When I click on the Add to cart button
     Then the alert message should be "Product added"
 

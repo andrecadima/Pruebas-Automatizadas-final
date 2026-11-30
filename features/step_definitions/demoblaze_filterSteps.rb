@@ -1,46 +1,19 @@
-# ============================================
-# CONTEXTO (Given)
-# ============================================
 Given('I see the product {string} on the page') do |expected_product|
-  product_name = find(:xpath, "//a[normalize-space()='#{expected_product}']", wait: 10).text
-
-  expect(product_name).to eq(expected_product)
+  within('#tbodyid') { page.assert_selector(:link, expected_product, exact: true) }
 end
 
-# ============================================
-# ACCIONES (When)
-# ============================================
 When('I select the {string} category') do |category_name|
-  current_url_before = current_url
-
-
-  find(:xpath, "//a[@id='itemc' and normalize-space()='#{category_name}']", wait: 10).click
-  sleep 3
-
-
+  within('.list-group') { click_link(category_name, exact: true) }
 end
 
-# ============================================
-# VALIDACIONES (Then)
-# ============================================
 Then('I stay on the home page') do
-  valid_urls = [
-    'https://demoblaze.com/',
-    'https://demoblaze.com/#',
-    'https://demoblaze.com/index.html',
-    'https://demoblaze.com/index.html#',
-    'https://www.demoblaze.com/',
-    'https://www.demoblaze.com/#',
-    'https://www.demoblaze.com/index.html',
-    'https://www.demoblaze.com/index.html#'
-  ]
-
-  expect(valid_urls).to include(current_url)
-
+  assert_store_home
 end
 
 Then('I see the product {string} in the list') do |expected_product|
-  product_name = find(:xpath, "//a[contains(@class, 'hrefch') and normalize-space()='#{expected_product}']", wait: 10).text
+  within('#tbodyid') { page.assert_selector(:link, expected_product, exact: true) }
+end
 
-  expect(product_name).to eq(expected_product)
+Then('the product {string} should not be displayed in the catalog') do |unexpected_product|
+  within('#tbodyid') { page.assert_no_selector(:link, unexpected_product, exact: true) }
 end

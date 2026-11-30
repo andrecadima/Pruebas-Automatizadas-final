@@ -7,7 +7,7 @@ Feature: Demoblaze cart total validation
     Given I browse to Demoblaze page
     And I start with an empty Demoblaze cart
 
-  @smoke @cart_total_validation
+  @smoke @cart_total_validation @PEB-88
   Scenario: Validate cart total with multiple products
     When I add products with prices to the cart:
       | Product           | Price |
@@ -16,7 +16,7 @@ Feature: Demoblaze cart total validation
     And I open the cart page
     Then the cart total should be 1010
 
-  @cart_total_after_removal
+  @cart_total_after_removal @PEB-89
   Scenario: Recalculate the cart total after removing a product
     Given I add products with prices to the cart:
       | Product           | Price |

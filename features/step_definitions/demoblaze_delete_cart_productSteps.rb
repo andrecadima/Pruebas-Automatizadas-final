@@ -1,30 +1,16 @@
 Then('I see the product {string} in the cart') do |product_name|
-  cart_text = find(:css, '#tbodyid', wait: 10).text
-
-
-
-
-  unless cart_text.include?(product_name)
-    raise "Product not found in cart. Expected: #{product_name}. Cart content: #{cart_text}"
-  end
-
-
+  assert_cart_contains(product_name)
 end
 
 When('I delete the product {string} from the cart') do |product_name|
-
-
-  delete_xpath = "//tr[td[normalize-space()='#{product_name}']]//a[normalize-space()='Delete']"
-
-  expect(page).to have_selector(:xpath, delete_xpath, wait: 10)
-
-  find(:xpath, delete_xpath, wait: 10).click
+  row = find('tbody#tbodyid tr') { |item| item.has_css?('td', exact_text: product_name, wait: 0) }
+  within(row) { click_link('Delete', exact: true) }
 end
 
 Then('I should not see the product {string} in the cart') do |product_name|
-  expect(page).to have_no_selector(:xpath, "//tbody[@id='tbodyid']//td[normalize-space()='#{product_name}']", wait: 10)
+  page.assert_no_selector('tbody#tbodyid td', exact_text: product_name)
 end
 
 Given('my shopping cart is empty') do
-  step 'I start with an empty Demoblaze cart'
+  start_with_empty_cart
 end
