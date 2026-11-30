@@ -59,18 +59,7 @@ end
 # AGREGAR PRODUCTO AL CARRITO (reutilizable)
 # ============================================
 When('I add the product {string} to the cart') do |product|
-  visit '/'
-  sleep 1
-  find(:xpath, "//a[normalize-space(text())='#{product}']", wait: 10).click
-  expect(page).to have_selector('h2', text: product, wait: 10)
-  find(:xpath, "//a[contains(@class, 'btn') and text()='Add to cart']", wait: 10).click
-  sleep 1
-  begin
-    page.driver.browser.switch_to.alert.accept
-
-  rescue
-
-  end
-  visit '/'
-  sleep 1
+  click_link(product, exact: true)
+  expect(page).to have_css('#tbodyid h2.name', exact_text: product)
+  accept_alert(/\AProduct added\.?\z/) { click_link('Add to cart', exact: true) }
 end
