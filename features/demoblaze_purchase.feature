@@ -4,7 +4,7 @@ Feature: Demoblaze complete purchase flow
             Given I browse to Demoblaze page
               And I am logged in with a registered user
 
-        @maximize @handle_alerts @smoke @smoke_test_purchase_complete
+        @smoke @smoke_test_purchase_complete
         Scenario: Complete a successful purchase order
              When I click on the "Samsung galaxy s6" product
              Then the product detail page should be displayed for "Samsung galaxy s6"
@@ -23,4 +23,6 @@ Feature: Demoblaze complete purchase flow
                   | Year        | 2026                |
               And I click on the "Purchase" button
              Then the success message should be "Thank you for your purchase!"
-              And I should remain on the cart page after purchase
+              And the purchase confirmation should show a total of 360 USD
+             When I acknowledge the purchase confirmation
+             Then I should return to the home page after purchase
