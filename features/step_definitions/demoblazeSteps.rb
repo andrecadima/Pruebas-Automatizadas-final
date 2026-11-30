@@ -51,6 +51,13 @@ When('I enter the registered password in the log in password field') do
   find('#loginpassword').set(test_account.last)
 end
 
+When('I enter a username without a password') do
+  within('#logInModal') do
+    find('#loginusername').set('qa_sprint_missing_password')
+    expect(page).to have_field('loginpassword', with: '')
+  end
+end
+
 When('I click on the {string} button in the pop up') do |button_text|
   click_button(button_text, exact: true)
 end
@@ -231,7 +238,7 @@ Then('the Sign up option should be visible after logout') do
 
 end
 
-Then('the welcome message should not be visible after logout') do
+Then('I should not see a welcome message') do
   expect(page).to have_no_selector('#nameofuser', wait: 10)
 
 end

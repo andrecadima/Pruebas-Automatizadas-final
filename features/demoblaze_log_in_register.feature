@@ -30,4 +30,12 @@ Feature: Demoblaze user registration, login and logout
     When I click on "Log out" option
     Then the Log in option should be visible after logout
     And the Sign up option should be visible after logout
-    And the welcome message should not be visible after logout
+    And I should not see a welcome message
+
+  @login_missing_password
+  Scenario: Sign in requires a password
+    When I click on "Log in" option
+    And I enter a username without a password
+    And I click on the "Log in" button in the pop up
+    Then the alert message should be "Please fill out Username and Password."
+    And I should not see a welcome message
