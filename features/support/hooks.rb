@@ -1,6 +1,13 @@
 require 'fileutils'
 require 'securerandom'
 
+Around do |_scenario, run|
+  session = Capybara::Session.new(Capybara.default_driver)
+  Capybara.using_session(session) { run.call }
+ensure
+  session&.driver&.quit
+end
+
 After do |scenario|
   if scenario.failed?
     begin
