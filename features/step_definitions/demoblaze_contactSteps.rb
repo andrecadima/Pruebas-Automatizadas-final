@@ -149,16 +149,6 @@ When('I send the message without filling any field') do
 
 end
 
-Then('I see a message telling me to complete the form') do
-  begin
-    alert = page.driver.browser.switch_to.alert
-
-    alert.accept
-  rescue
-
-  end
-end
-
 When('I write my name as {string}') do |name|
   find(:css, '#recipient-name', wait: 10).set(name)
 

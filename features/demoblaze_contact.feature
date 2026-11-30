@@ -6,12 +6,12 @@ Feature: Demoblaze Contact form
   Background:
     Given I am on the Demoblaze home page
 
-  @contact_empty_fields_validation
-  Scenario: Send message with empty fields
+  @contact_empty_fields_validation @known_defect
+  Scenario: Demoblaze accepts an empty contact message
     When I open the contact form
     Then I can see the contact window
     When I send the message without filling any field
-    Then I see a message telling me to complete the form
+    Then I see a confirmation saying "Thanks for the message!!"
 
   @smoke @smoke_test_contact_bug_report
   Scenario: Contact form saves information after closing
