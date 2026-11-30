@@ -2,6 +2,7 @@
 /vendor/bundle/
 /.env
 /.env.local
-/reports/
+/reports/*
+!/reports/.gitkeep
 /screenshot_*.png
 /screenshot_*.html
