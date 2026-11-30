@@ -12,7 +12,7 @@ Feature: Demoblaze complete purchase flow
              Then the alert message should be "Product added."
              When I click on "Cart" option
              Then I should see the product "Samsung galaxy s6" in the cart
-             When I click on the "Place Order" button
+             When I open the purchase form
              Then the place order modal should be displayed
              When I fill in the purchase form with:
                   | Name        | QA Tester Ariel     |
@@ -21,7 +21,7 @@ Feature: Demoblaze complete purchase flow
                   | Credit Card | 1234 5678 9012 3456 |
                   | Month       | 12                  |
                   | Year        | 2026                |
-              And I click on the "Purchase" button
+              And I submit the purchase form
              Then the success message should be "Thank you for your purchase!"
               And the purchase confirmation should show a total of 360 USD
              When I acknowledge the purchase confirmation
@@ -31,9 +31,9 @@ Feature: Demoblaze complete purchase flow
         Scenario: Cancel checkout without losing the cart
              When I click on the "Samsung galaxy s6" product
               And I click on the Add to cart button
-             Then the alert message should be "Product added."
+             Then the alert message should be "Product added"
              When I click on "Cart" option
-              And I click on the "Place Order" button
+              And I open the purchase form
               And I close the purchase form
              Then I should see the product "Samsung galaxy s6" in the cart
               And the cart total should be 360

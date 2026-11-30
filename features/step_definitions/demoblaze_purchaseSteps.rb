@@ -3,15 +3,12 @@ Then('I should see the product {string} in the cart') do |product_name|
 
 end
 
-When('I click on the {string} button') do |button_text|
-  find(:xpath, "//button[normalize-space()='#{button_text}']", wait: 10).click
-puts "***CLICKED ON BUTTON: #{button_text}"
+When('I open the purchase form') do
+  click_button('Place Order', exact: true)
 end
 
 Then('the place order modal should be displayed') do
-  modal = find(:css, '#orderModal', visible: true, wait: 10)
-  expect(modal).to be_visible
-
+  expect(page).to have_css('#orderModal.show')
 end
 
 When('I close the purchase form') do
@@ -21,15 +18,18 @@ end
 
 When('I fill in the purchase form with:') do |table|
   data = table.rows_hash
+  within(find_open_modal('#orderModal')) do
+    fill_in 'name', with: data.fetch('Name')
+    fill_in 'country', with: data.fetch('Country')
+    fill_in 'city', with: data.fetch('City')
+    fill_in 'card', with: data.fetch('Credit Card')
+    fill_in 'month', with: data.fetch('Month')
+    fill_in 'year', with: data.fetch('Year')
+  end
+end
 
-  find(:css, '#name', wait: 10).set(data['Name'])
-  find(:css, '#country', wait: 10).set(data['Country'])
-  find(:css, '#city', wait: 10).set(data['City'])
-  find(:css, '#card', wait: 10).set(data['Credit Card'])
-  find(:css, '#month', wait: 10).set(data['Month'])
-  find(:css, '#year', wait: 10).set(data['Year'])
-
-
+When('I submit the purchase form') do
+  within('#orderModal') { click_button('Purchase', exact: true) }
 end
 
 Then('the success message should be {string}') do |expected_message|
