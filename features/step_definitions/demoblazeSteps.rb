@@ -85,6 +85,7 @@ Then('the about us modal should be closed') do
   page.assert_no_selector('#videoModal')
 end
 
+# Capture the playback position before clicking Play so the check can detect progress.
 When('I play the about us video') do
   within(find_open_modal('#videoModal')) do
     @video_start_time = page.evaluate_script('document.querySelector("#videoModal video").currentTime')

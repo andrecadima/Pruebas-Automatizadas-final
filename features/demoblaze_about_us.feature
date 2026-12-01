@@ -1,7 +1,7 @@
 Feature: Demoblaze About Us section
   As a user
   I want to see the company information and watch the promotional video
-  So that I can learn more about Demoblaze
+  So that I can learn about Demoblaze and return to the store
 
   Background:
     Given I browse to Demoblaze page
