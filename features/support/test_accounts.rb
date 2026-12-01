@@ -17,24 +17,26 @@ module DemoblazeTestAccounts
     username = "qa_sprint_#{SecureRandom.hex(8)}"
     password = SecureRandom.hex(16)
     click_link('Sign up')
+    expect(page).to have_css('#signInModal', visible: true, wait: 10)
     within('#signInModal') do
-      find('#sign-username').set(username)
-      find('#sign-password').set(password)
+      find('#sign-username', wait: 10).set(username)
+      find('#sign-password', wait: 10).set(password)
       accept_alert(/\ASign up successful\.\z/) { click_button('Sign up') }
     end
-    expect(page).to have_no_css('#signInModal')
+    expect(page).to have_no_css('#signInModal', wait: 10)
     [username, password]
   end
 
   def log_in_to_test_account(account)
     username, password = account
     click_link('Log in')
+    expect(page).to have_css('#logInModal', visible: true, wait: 10)
     within('#logInModal') do
-      find('#loginusername').set(username)
-      find('#loginpassword').set(password)
+      find('#loginusername', wait: 10).set(username)
+      find('#loginpassword', wait: 10).set(password)
       click_button('Log in')
     end
-    expect(page).to have_css('#nameofuser', exact_text: "Welcome #{username}")
+    expect(page).to have_css('#nameofuser', exact_text: "Welcome #{username}", wait: 10)
   end
 end
 

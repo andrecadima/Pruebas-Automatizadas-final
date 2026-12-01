@@ -133,6 +133,30 @@ Then('the system should handle the missing {string} field in the purchase form')
   sleep 2
 
   expect(page).to have_selector('#orderModal', visible: true, wait: 10)
+end
 
+Then('the cart should be empty for negative purchase test') do
+  expect(page).to have_no_css('#tbodyid tr.success', wait: 5)
+end
 
+Then('the system should handle the purchase attempt with an empty cart') do
+  sleep 2
+  if page.has_css?('.sweet-alert', visible: true, wait: 5)
+    confirmation = find('.sweet-alert', visible: true)
+    confirmation_text = confirmation.text
+    puts "***EMPTY CART PURCHASE CONFIRMATION: #{confirmation_text.tr("\n", ' ')}"
+    expect(confirmation).to have_content('Thank you for your purchase!')
+    find('.sweet-alert button.confirm', wait: 5).click
+  else
+    wait = Selenium::WebDriver::Wait.new(timeout: 3)
+    alert = begin
+      wait.until { page.driver.browser.switch_to.alert }
+    rescue Selenium::WebDriver::Error::NoSuchAlertError, Selenium::WebDriver::Error::TimeoutError
+      nil
+    end
+    if alert
+      puts "***EMPTY CART ALERT: #{alert.text.strip}"
+      alert.accept
+    end
+  end
 end

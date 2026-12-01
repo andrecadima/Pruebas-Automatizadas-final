@@ -23,3 +23,13 @@ Feature: Demoblaze negative purchase form validations
                   | missing_field |
                   | Name          |
                   | Credit Card   |
+
+        @negative_purchase_empty_cart
+        Scenario: Attempt purchase with an empty cart
+             When I open the cart page for negative purchase test
+             Then the cart should be empty for negative purchase test
+             When I click the Place Order button for negative purchase test
+             Then the purchase modal should be visible for negative purchase test
+             When I complete the negative purchase form leaving "" empty
+              And I confirm the purchase for negative purchase test
+             Then the system should handle the purchase attempt with an empty cart
