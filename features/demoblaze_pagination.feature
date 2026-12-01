@@ -1,15 +1,14 @@
 Feature: Demoblaze catalog product pagination
   As a shopper or visitor of Demoblaze
-  I want to navigate through the product catalog using Next and Previous pagination controls
-  So that I can view different pages of items and verify product catalog transitions
+  I want to use the catalog pagination controls Next and Previous
+  So that I can move between product pages and compare which products are visible
 
   Background:
-    Given I am on the Demoblaze home page
-    And I am on the first page of products
+    Given I am on the first page of products
 
   @pagination_next
-  Scenario: Navigate to the next page of products using Next button
-    Then I see these products on the page:
+  Scenario: Navigate to the next product page using Next
+    Given I see these products on the page:
       | Samsung galaxy s6   |
       | Nokia lumia 1520    |
       | Nexus 6             |
@@ -29,8 +28,8 @@ Feature: Demoblaze catalog product pagination
       | MacBook Pro         |
 
   @pagination_previous
-  Scenario: Navigate using Previous button from initial page
-    Then I see these products on the page:
+  Scenario: Navigate using Previous in a separate navigation path
+    Given I see these products on the page:
       | Samsung galaxy s6   |
       | Nokia lumia 1520    |
       | Nexus 6             |

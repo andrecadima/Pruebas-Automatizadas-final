@@ -1,13 +1,13 @@
 Feature: Demoblaze main navigation menu options
   As a shopper or visitor of Demoblaze
-  I want to navigate through the main navigation header options
+  I want to use every option in the main navigation header
   So that I can access Home, Contact, About us, Cart, Log in, and Sign up pages or modals
 
   Background:
     Given I am on the Demoblaze home page
 
   @main_navigation_options
-  Scenario Outline: Navigate using main navigation header links
+  Scenario Outline: Navigate using a main navigation header link
     When I click on "<menu_option>" from the menu
     Then I see the "<menu_option>" section
 

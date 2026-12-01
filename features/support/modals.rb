@@ -6,6 +6,15 @@ module DemoblazeModals
     end
     modal
   end
+
+  def assert_contact_form
+    within('#exampleModal') do
+      find('h5.modal-title').assert_text('New message', exact: true)
+      page.assert_selector(:field, 'recipient-email')
+      page.assert_selector(:field, 'recipient-name')
+      page.assert_selector(:field, 'message-text')
+    end
+  end
 end
 
 World(DemoblazeModals)

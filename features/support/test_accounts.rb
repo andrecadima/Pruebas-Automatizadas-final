@@ -1,20 +1,22 @@
 require 'securerandom'
 
 module DemoblazeTestAccounts
+  TEST_USERNAME = ENV.fetch('DEMOBLAZE_USER', nil).freeze
+  TEST_PASSWORD = ENV.fetch('DEMOBLAZE_PASSWORD', nil).freeze
+  TEST_USERNAME_PREFIX = 'qa_tester'.freeze
+
   def test_account
     @test_account ||= begin
-      username = ENV['DEMOBLAZE_USER']
-      password = ENV['DEMOBLAZE_PASSWORD']
-      if username.to_s.empty? || password.to_s.empty?
+      if TEST_USERNAME.to_s.empty? || TEST_PASSWORD.to_s.empty?
         register_test_account
       else
-        [username, password]
+        [TEST_USERNAME, TEST_PASSWORD]
       end
     end
   end
 
   def register_test_account
-    username = "qa_sprint_#{SecureRandom.hex(8)}"
+    username = "#{TEST_USERNAME_PREFIX}_#{SecureRandom.hex(8)}"
     password = SecureRandom.hex(16)
     click_link('Sign up')
     within('#signInModal') do

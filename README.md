@@ -10,6 +10,16 @@ Sitio demo accesible al público diseñado para practicar automatización de int
 
 El objetivo de este proyecto es demostrar la aplicación de técnicas de automatización de pruebas funcionales, BDD, diseño de escenarios de prueba y aseguramiento de calidad de software, permitiendo la ejecución repetible y verificable de pruebas sobre una aplicación web de comercio electrónico.
 
+## Equipo del sprint
+
+- Andre Cadima
+- Alejandra Salinas Vega
+- Camila CARVALJAL
+
+## Procedencia
+
+La suite reutiliza el trabajo del equipo del semestre anterior. Los commits de importación identifican los flujos reutilizados. La autoría original está registrada en el [historial del proyecto de origen](https://github.com/andrecadima/Pruebas-automatizadas-/commits/cf97f79d5809eec14ab29ec93cc91afb14296bfb/).
+
 ## Instalación
 
 Se requiere Ruby 3.0 o superior y Google Chrome. Ejecuta los comandos desde la raíz del repositorio.

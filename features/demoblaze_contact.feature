@@ -1,42 +1,49 @@
-Feature: Demoblaze Contact form
-  As a visitor
-  I want to send messages through the contact form
-  So that I can communicate with the store
+Feature: Demoblaze Contact form management and message submission
+  As a visitor or customer of Demoblaze
+  I want to open the Contact form, submit messages, and close or reopen the modal
+  So that I can send feedback and understand whether entered information is preserved
 
   Background:
     Given I am on the Demoblaze home page
 
-  @contact_empty_fields_validation @known_defect
-  Scenario: Demoblaze accepts an empty contact message
+  @contact_modal_display
+  Scenario: Open the Contact form and verify all message fields
     When I open the contact form
     Then I can see the contact window
-    When I send the message without filling any field
-    Then I see a confirmation saying "Thanks for the message!!"
+    And the contact modal should contain a "Send message" button
+    And the contact modal should contain a "Close" button
+    And the contact modal should contain an "X" close button
 
-  @smoke @smoke_test_contact_bug_report
-  Scenario: Contact form saves information after closing
+  @contact_valid_submission
+  Scenario: Send a contact message with complete fictitious data
     When I open the contact form
-    Then I can see the contact window
-    When I write my name as "QA Tester Ariel"
-    And I close the window
-    When I open the contact form again
-    Then my name should still be "QA Tester Ariel"
-    When I write my email as "ariel@test.com"
-    And I close the window using the X button
-    When I open the contact form again
-    Then my name should still be "QA Tester Ariel"
-    And my email should still be "ariel@test.com"
-    When I write a message saying "I found a problem"
-    And I send the message
-    Then I see a confirmation saying "Thanks for the message!!"
-
-  @contact_success
-  Scenario: Send message successfully
-    When I open the contact form
-    Then I can see the contact window
-    When I fill the contact form with:
-      | Email   | qa.tester@test.com |
-      | Name    | QA Tester Ariel    |
+    And I fill the contact form with:
+      | Email   | qa.tester@test.com        |
+      | Name    | QA Contact Tester         |
       | Message | This is an automated test |
     And I send the message
     Then I see a confirmation saying "Thanks for the message!!"
+
+  @contact_empty_fields_validation
+  Scenario: Send a contact message without filling any field
+    When I open the contact form
+    And I send the message without filling any field
+    Then I see a confirmation saying "Thanks for the message!!"
+
+  @contact_close_button_persistence
+  Scenario: Preserve entered name after closing with Close and reopening
+    When I open the contact form
+    And I write my name as "QA Contact Tester"
+    And I close the window
+    And I open the contact form again
+    Then my name should still be "QA Contact Tester"
+
+  @contact_x_button_persistence
+  Scenario: Preserve entered name and email after closing with X and reopening
+    When I open the contact form
+    And I write my name as "QA Contact Tester"
+    And I write my email as "qa.contact@example.test"
+    And I close the window using the X button
+    And I open the contact form again
+    Then my name should still be "QA Contact Tester"
+    And my email should still be "qa.contact@example.test"
