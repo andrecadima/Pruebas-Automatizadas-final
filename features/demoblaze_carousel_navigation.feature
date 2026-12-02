@@ -1,34 +1,29 @@
-Feature: Demoblaze Carousel Navigation
+Feature: Demoblaze carousel navigation
+  As a store visitor
+  I want to browse featured images
+  So that I can see the home page promotions
 
-              As a user
-              I want to navigate through the homepage carousel
-    So that I can view the promotional banners
+  Background:
+    Given I am on the Demoblaze home page
+    And the carousel is paused on "First slide"
 
-        Background:
-            Given I browse to Demoblaze page
+  @carousel_visible
+  Scenario: Select the third slide from the carousel indicators
+    When I select slide 3 on the carousel
+    Then the carousel displays "Third slide"
 
-        @carousel_visible
-        Scenario: Carousel is displayed
-             Then the carousel should be visible
+  @smoke @carousel_next
+  Scenario: Advance from the first slide to the second
+    When I select "Next" on the carousel
+    Then the carousel displays "Second slide"
 
-        @smoke @carousel_next
-        Scenario: Navigate to next carousel image
-            Given the carousel should be visible
-             When I click the next carousel button
-             Then the carousel image should change
+  @carousel_previous
+  Scenario: Go from the first slide back to the third
+    When I select "Previous" on the carousel
+    Then the carousel displays "Third slide"
 
-        @carousel_previous
-        Scenario: Navigate to previous carousel image
-            Given the carousel should be visible
-             When I click the previous carousel button
-             Then the carousel image should change
-
-        @carousel_navigation
-        Scenario: Navigate carousel forward and backward
-            Given the carousel should be visible
-
-             When I click the next carousel button
-             Then the carousel image should change
-
-             When I click the previous carousel button
-             Then the carousel image should change
+  @carousel_navigation
+  Scenario: Return to the first slide after advancing
+    When I select "Next" on the carousel
+    And I go back once "Second slide" is visible on the carousel
+    Then the carousel displays "First slide"

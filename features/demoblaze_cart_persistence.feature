@@ -1,24 +1,21 @@
 @PEB-90
 Feature: Demoblaze cart persistence
   As a shopper
-  I want products to remain in the cart
-  So that I can continue shopping without losing items
+  I want the cart to retain my selection
+  So that I can continue shopping or reload the cart
 
   Background:
-    Given I browse to Demoblaze page
-    And I start with an empty Demoblaze cart
+    Given I am on the Demoblaze home page
+    And "Samsung galaxy s6" is in my cart
 
   @cart_persistence
-  Scenario: Product remains in cart after navigating through the site
-    Given I add the product "Samsung galaxy s6"
-    When I navigate back to the home page
-    And I open the cart page
-    Then the product "Samsung galaxy s6" should still be present in the cart
+  Scenario: Retain a product after returning to the catalog
+    When I select "Home" from the main menu
+    And I select "Cart" from the main menu
+    Then the cart lists "Samsung galaxy s6" at 360
 
-  Scenario: Product remains in cart after reloading the cart page
-    Given I add the product "Samsung galaxy s6"
-    And I navigate back to the home page
-    And I open the cart page
-    And I should see the product "Samsung galaxy s6" in the cart
-    When I reload the cart page
-    Then the product "Samsung galaxy s6" should still be present in the cart
+  @cart_persistence
+  Scenario: Retain a product when the cart is reloaded
+    Given the cart is open with "Samsung galaxy s6" in the product table
+    When I reload the cart
+    Then the cart lists "Samsung galaxy s6" at 360

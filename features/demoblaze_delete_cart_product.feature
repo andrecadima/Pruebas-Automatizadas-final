@@ -1,16 +1,14 @@
-Feature: Demoblaze delete product from cart
+Feature: Demoblaze remove a product from the cart
   As a shopper
-  I want to remove a product from the shopping cart
-  So that I can correct my order before buying
+  I want to remove a product from my cart
+  So that I can correct my order before checkout
 
   Background:
     Given I am on the Demoblaze home page
-    And my shopping cart is empty
 
   @delete_product_from_cart @PEB-89
-  Scenario: Remove Samsung galaxy s6 from the cart
-    Given I add the product "Samsung galaxy s6" to the cart
-    And I open the cart page
-    And I see the product "Samsung galaxy s6" in the cart
-    When I delete the product "Samsung galaxy s6" from the cart
-    Then I should not see the product "Samsung galaxy s6" in the cart
+  Scenario: Empty the cart by removing its only product
+    Given "Samsung galaxy s6" is in my cart
+    And the cart is open with "Samsung galaxy s6" in the product table
+    When I remove "Samsung galaxy s6" from the cart
+    Then the "Products" table in the cart has no product rows

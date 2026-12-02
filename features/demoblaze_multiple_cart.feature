@@ -1,20 +1,19 @@
-Feature: Demoblaze add multiple products to cart
+Feature: Demoblaze add multiple products to the cart
   As a shopper
-  I want to add several products to the shopping cart
-  So that I can buy more than one item at a time
+  I want to add several products to the cart
+  So that I can purchase more than one product
 
   Background:
     Given I am on the Demoblaze home page
-    And my shopping cart is empty
 
   @multiple_products_cart
-  Scenario: Add several products to the cart
+  Scenario: Show two added products in separate cart rows
     When I add these products to the cart:
       | Product           |
       | Samsung galaxy s6 |
       | Nexus 6           |
-    And I open the cart page
-    Then I should see these products in the cart:
-      | Product           |
-      | Samsung galaxy s6 |
-      | Nexus 6           |
+    And I select "Cart" from the main menu
+    Then the cart lists these products and prices:
+      | Product           | Price |
+      | Samsung galaxy s6 |   360 |
+      | Nexus 6           |   650 |

@@ -52,6 +52,25 @@ El perfil `smoke` ejecuta los escenarios etiquetados con `@smoke`. Incluye inici
 
 Cuando falla un escenario, la suite intenta guardar una captura y el HTML de la página en `reports/`. El escenario de contacto con etiqueta `@known_defect` reproduce que Demoblaze confirma el envío de un formulario vacío.
 
+## Checkpoint #2
+
+La regresión en Chrome cubrió los **17 archivos de funcionalidad**. Cucumber registró **57 casos y 317 pasos aprobados**, con **0 fallos**. Los 57 casos corresponden a 36 escenarios individuales y 21 filas de ejemplo en 8 esquemas de escenario. De esos casos, 19 tienen la etiqueta `@smoke`.
+
+| Criterio | Aplicación en la suite |
+| --- | --- |
+| `Background` | Los 17 archivos declaran precondiciones compartidas. En persistencia del carrito, el `Background` abre la tienda y añade el Samsung galaxy s6. |
+| Hooks | `Around` crea y cierra una sesión de Capybara por caso. `Before('@unique_signup')` genera un sufijo único para el usuario de registro. `After` guarda evidencia cuando falla un caso. |
+| `Scenario Outline` y tablas | `Examples` parametriza casos como el cierre de Contact con `Close` y `X`. La suite incluye 21 tablas de pasos para datos de entrada y resultados esperados como los productos y precios del carrito. |
+| `Given → When → Then` | Tras el primer `Then`, los pasos restantes solo comprueban resultados. Confirmar la compra y cerrar su recibo con `OK` se prueban en escenarios separados. |
+| Validaciones observables | El login compara el saludo con el usuario de prueba. El carrito relaciona nombre y precio en la misma fila. La compra verifica el importe, el cliente y un ID numérico de pedido. Al cerrar el recibo, la página muestra los encabezados `Products` y `Total`. |
+| CSS y XPath | CSS acota las comprobaciones a paneles concretos. XPath ubica el enlace de bienvenida del menú y permite buscar el precio dentro de la fila del producto esperado. |
+
+El reporte de entrega del grupo 5 se genera desde la raíz del repositorio con este comando. Incluye toda la regresión.
+
+```bash
+bundle exec cucumber --no-profile --publish-quiet --format progress --format html --out reports/smoke_report-grupo5.html
+```
+
 ## Estructura
 
 - `features/*.feature` contiene los escenarios de negocio en Gherkin.

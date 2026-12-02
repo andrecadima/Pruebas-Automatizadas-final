@@ -1,11 +1,8 @@
-When('I click on the {string} product') do |product_name|
-  open_catalog_product(product_name)
+Given('the detail page for {string} is open') do |product|
+  open_catalog_product(product)
+  find('#tbodyid h2.name', exact_text: product)
 end
 
-Then('the product detail page should be displayed for {string}') do |expected_product|
-  page.assert_selector('#tbodyid h2.name', exact_text: expected_product)
-end
-
-When('I click on the Add to cart button') do
-  click_add_to_cart
+When('I select {string} on the product detail') do |label|
+  click_add_to_cart(label)
 end
