@@ -14,7 +14,7 @@ El objetivo de este proyecto es demostrar la aplicación de técnicas de automat
 
 - Andre Cadima
 - Alejandra Salinas Vega
-- Camila CARVALJAL
+- Camila Carvajal
 
 ## Procedencia
 
