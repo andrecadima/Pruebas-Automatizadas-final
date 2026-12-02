@@ -1,19 +1,16 @@
-When('I add the product {string}') do |product_name|
-  add_catalog_product_to_cart(product_name)
+Given('{string} is in my cart') do |product|
+  add_catalog_product_to_cart(product)
 end
 
-When('I navigate back to the home page') do
-  click_store_menu('Home')
-end
-
-When('I open the cart page') do
+Given('the cart is open with {string} in the product table') do |product|
   click_store_menu('Cart')
+  cart_product_cell(product)
 end
 
-When('I reload the cart page') do
+When('I reload the cart') do
   page.refresh
 end
 
-Then('the product {string} should still be present in the cart') do |product_name|
-  assert_cart_contains(product_name)
+Then('the cart lists {string} at {int}') do |product, price|
+  assert_cart_price(product, price)
 end

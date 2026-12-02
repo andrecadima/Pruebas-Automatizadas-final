@@ -1,15 +1,15 @@
-When('I open the product detail page for {string}') do |product_name|
-  open_catalog_product(product_name)
+When('I open the detail page for {string}') do |product|
+  open_catalog_product(product)
 end
 
-Then('I see the product name {string}') do |expected_name|
-  page.assert_selector('#tbodyid h2.name', exact_text: expected_name)
+Then('the product detail title is {string}') do |title|
+  page.assert_selector('#tbodyid h2.name', exact_text: title)
 end
 
-Then('I see the product price {string}') do |expected_price|
-  find('#tbodyid .price-container').assert_text(/\A#{Regexp.escape(expected_price)}\b/)
+Then('the product detail price is {string}') do |price|
+  find('#tbodyid h3.price-container').assert_text(/\A#{Regexp.escape(price)}(?=\s|\z)/)
 end
 
-Then('I see the {string} button') do |button_text|
-  within('#tbodyid') { page.assert_selector(:link, button_text, exact: true) }
+Then('the product detail shows the {string} link') do |label|
+  within('#tbodyid') { page.assert_selector(:link, label, exact: true) }
 end

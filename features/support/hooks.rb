@@ -8,6 +8,10 @@ ensure
   session&.driver&.quit
 end
 
+Before('@unique_signup') do
+  @signup_suffix = SecureRandom.hex(8)
+end
+
 After do |scenario|
   if scenario.failed?
     begin

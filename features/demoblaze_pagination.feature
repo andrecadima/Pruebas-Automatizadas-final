@@ -4,11 +4,12 @@ Feature: Demoblaze product pagination
   So that I can see all available items
 
   Background:
-    Given I am on the first page of products
+    Given I am on the Demoblaze home page
 
   @smoke @smoke_test_pagination_previous
-  Scenario: Go back to previous page from the first page
-    Given I see these products on the page:
+  Scenario: Show the preceding product set from the first catalog page
+    Given the first catalog page lists exactly:
+      | Product             |
       | Samsung galaxy s6   |
       | Nokia lumia 1520    |
       | Nexus 6             |
@@ -18,8 +19,9 @@ Feature: Demoblaze product pagination
       | HTC One M9          |
       | Sony vaio i5        |
       | Sony vaio i7        |
-    When I click the "Previous" button
-    Then I see these products on the page:
+    When I select "Previous" in the catalog pagination
+    Then the catalog lists exactly:
+      | Product             |
       | Samsung galaxy s7   |
       | Nexus 6             |
       | Nokia lumia 1520    |
@@ -31,8 +33,9 @@ Feature: Demoblaze product pagination
       | Apple monitor 24    |
 
   @smoke @smoke_test_pagination_next
-  Scenario: Go to next page from the first page
-    Given I see these products on the page:
+  Scenario: Show the second product set from the first catalog page
+    Given the first catalog page lists exactly:
+      | Product             |
       | Samsung galaxy s6   |
       | Nokia lumia 1520    |
       | Nexus 6             |
@@ -42,8 +45,9 @@ Feature: Demoblaze product pagination
       | HTC One M9          |
       | Sony vaio i5        |
       | Sony vaio i7        |
-    When I click the "Next" button
-    Then I see these products on the page:
+    When I select "Next" in the catalog pagination
+    Then the catalog lists exactly:
+      | Product             |
       | Apple monitor 24    |
       | MacBook air         |
       | Dell i7 8gb         |

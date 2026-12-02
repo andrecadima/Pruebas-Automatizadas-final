@@ -1,130 +1,128 @@
-Given('I browse to Demoblaze page') do
+Given('I am on the Demoblaze home page') do
   open_store_home
 end
 
-When('I click on {string} option') do |option_text|
-  click_store_menu(option_text)
+When('I select {string} from the main menu') do |label|
+  click_store_menu(label)
 end
 
-When('I enter a new random username in the sign up username field') do
-  within(find_open_modal('#signInModal')) do
-    fill_in 'sign-username', with: "qa_sprint_#{SecureRandom.hex(8)}"
-  end
-end
-
-When('I enter a new random password in the sign up password field') do
-  within('#signInModal') { fill_in 'sign-password', with: SecureRandom.hex(16) }
-end
-
-Given('I have a registered Demoblaze test account') do
-  test_account
-end
-
-When('I enter the registered username in the log in username field') do
-  within(find_open_modal('#logInModal')) { fill_in 'loginusername', with: test_account.first }
-end
-
-When('I enter the registered password in the log in password field') do
-  within('#logInModal') { fill_in 'loginpassword', with: test_account.last }
-end
-
-When('I enter a username without a password') do
-  within(find_open_modal('#logInModal')) do
-    fill_in 'loginusername', with: 'qa_sprint_missing_password'
-  end
-end
-
-When('I click on the {string} button in the pop up') do |button_text|
-  within('.modal.show') { click_button(button_text, exact: true) }
-end
-
-Then('the alert message should be {string}') do |expected_message|
+Then('the browser alert says {string}') do |expected_message|
   accept_alert(/\A#{Regexp.escape(expected_message)}\z/) {}
 end
 
-Then('the welcome message should show the registered username') do
-  page.assert_selector('#nameofuser', exact_text: "Welcome #{test_account.first}")
+Given('an unused username with prefix {string} is reserved for this scenario') do |prefix|
+  raise 'The @unique_signup hook did not reserve a username suffix' unless @signup_suffix
+
+  @signup_username = "#{prefix}#{@signup_suffix}"
 end
 
-Given('I am logged in with a registered user') do
-  log_in_to_test_account(test_account)
+When('I enter the reserved username and password {string} in the Sign up form') do |password|
+  fill_account_form('Sign up', @signup_username, password)
 end
 
-Given('I am logged in with a new Demoblaze test account') do
-  log_in_to_test_account(register_test_account)
+When('I submit the {string} form') do |form_name|
+  submit_account_form(form_name)
 end
 
-Then('the about us modal should be displayed') do
-  page.assert_selector('#videoModal.show')
+Then('the {string} dialog is hidden') do |form_name|
+  modal, = DemoblazeTestAccounts::FORMS.fetch(form_name)
+  page.assert_no_selector(modal)
 end
 
-Then('the about us modal should contain a video preview') do
-  page.assert_selector('#videoModal #example-video')
+Given('the registered login shopper is available with these default credentials:') do |table|
+  @login_account = configured_or_new_login_account(table.rows_hash)
 end
 
-Then('the about us video source should be loaded') do
-  within('#videoModal') { page.assert_selector('video[src]:not([src=""])', visible: :all) }
+Given('I am signed in as the registered login shopper') do
+  log_in_to_test_account(@login_account)
 end
 
-Then('the about us video player should have playback controls') do
-  within('#videoModal #example-video') do
-    page.assert_selector('.vjs-play-control', visible: :all)
-    page.assert_selector('.vjs-progress-control', visible: :all)
+Given('I am signed in as a newly registered buyer with username prefix {string}') do |prefix|
+  log_in_to_test_account(register_test_account(prefix))
+end
+
+When('I enter the registered login shopper credentials') do
+  fill_account_form('Log in', *@login_account)
+end
+
+When('I enter username {string} and password {string} in the Log in form') do |username, password|
+  fill_account_form('Log in', username, password)
+end
+
+Then('the menu greets the signed-in shopper with {string}') do |greeting|
+  within('nav.navbar') do
+    page.assert_selector(:xpath, './/a[@id="nameofuser"]', exact_text: "#{greeting} #{@login_account.first}")
   end
 end
 
-When('I click the "Close" button in the about us modal') do
-  within(find_open_modal('#videoModal')) { click_button('Close', exact: true) }
+Then('the main menu shows {string}') do |label|
+  within('nav.navbar') { page.assert_selector(:link, label, exact: true) }
 end
 
-When('I click the "X" button in the about us modal') do
-  within(find_open_modal('#videoModal')) { find('.modal-header button.close').click }
+Then('the main menu no longer shows {string}') do |label|
+  within('nav.navbar') { page.assert_no_selector(:link, label, exact: true) }
 end
 
-Then('the about us modal should be closed') do
-  page.assert_no_selector('#videoModal')
+Then("the main menu no longer shows the shopper's welcome message") do
+  page.assert_no_selector('nav.navbar #nameofuser')
 end
 
-When('I play the about us video') do
+Given('the {string} video dialog is open') do |title|
+  click_store_menu(title)
+  find_open_modal('#videoModal').find('h5.modal-title', exact_text: title)
+end
+
+Then('the {string} video dialog is visible') do |title|
+  within('#videoModal.show') do
+    page.assert_selector('h5.modal-title', exact_text: title)
+    page.assert_selector('#example-video')
+  end
+end
+
+Then('I see the {string} button on the video preview') do |button_text|
+  within('#videoModal #example-video') do
+    page.assert_selector("button.vjs-big-play-button[title='#{button_text}']")
+  end
+end
+
+Then('the video preview loads the {string} stream') do |filename|
+  within('#videoModal #example-video') do
+    page.assert_selector('video[src]:not([src=""])', visible: :all)
+  end
+  stream_filename = page.evaluate_script('new URL(window.player.currentSource().src).pathname.split("/").pop()')
+  expect(stream_filename).to eq(filename)
+end
+
+When('I close the About us dialog with {string}') do |control|
+  close_named_modal('#videoModal', control)
+end
+
+Then('the {string} video dialog is hidden') do |title|
+  page.assert_no_selector('#videoModal h5.modal-title', exact_text: title)
+end
+
+When('I play the About us video') do
   within(find_open_modal('#videoModal')) do
     @video_start_time = page.evaluate_script('document.querySelector("#videoModal video").currentTime')
     find('button.vjs-big-play-button').click
   end
 end
 
-Then('the about us video should be playing') do
-  Selenium::WebDriver::Wait.new(timeout: Capybara.default_max_wait_time, message: 'The About Us video did not advance').until do
+Then('the video shows a {string} button and a seek bar') do |button_text|
+  within('#videoModal #example-video') do
+    find('video').hover
+    page.assert_selector("button.vjs-play-control[title='#{button_text}']")
+    page.assert_selector('.vjs-progress-control')
+  end
+end
+
+Then('the video plays and its playback time advances') do
+  Selenium::WebDriver::Wait.new(timeout: Capybara.default_max_wait_time, message: 'The About us video did not advance').until do
     page.evaluate_script(<<~JS, @video_start_time)
       ((initialTime) => {
         const video = document.querySelector('#videoModal video');
         return !video.paused && video.currentTime > initialTime;
       })(arguments[0])
     JS
-  end
-end
-
-Then('the welcome message should be visible before logout') do
-  page.assert_selector('#nameofuser')
-end
-
-Then('the Log in option should be visible after logout') do
-  within('nav.navbar') { page.assert_selector(:link, 'Log in', exact: true) }
-end
-
-Then('the Sign up option should be visible after logout') do
-  within('nav.navbar') { page.assert_selector(:link, 'Sign up', exact: true) }
-end
-
-Then('I should not see a welcome message') do
-  page.assert_no_selector('#nameofuser')
-end
-
-Given('I start with an empty Demoblaze cart') do
-  start_with_empty_cart
-end
-
-Then('the about us modal should contain a {string} button') do |button_text|
-  within('#videoModal') do
-    page.assert_selector('button.vjs-big-play-button') { |button| button[:title] == button_text }
   end
 end

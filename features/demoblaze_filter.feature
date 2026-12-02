@@ -8,12 +8,12 @@ Feature: Demoblaze product filtering by category
 
   @smoke @demoblaze_phones_filter
   Scenario Outline: See phones after selecting the Phones category
-    Given I see the product "Samsung galaxy s6" on the page
-    And I see the product "Sony vaio i5" on the page
+    Given the catalog shows "Samsung galaxy s6"
+    And the catalog shows "Sony vaio i5"
     When I select the "Phones" category
-    Then I stay on the home page
-    And I see the product "<product_name>" in the list
-    And the product "Sony vaio i5" should not be displayed in the catalog
+    Then the catalog displays the "CATEGORIES" heading
+    And the catalog shows "<product_name>"
+    And "Sony vaio i5" is absent from the catalog
 
     Examples:
       | product_name     |
@@ -22,12 +22,12 @@ Feature: Demoblaze product filtering by category
 
   @demoblaze_laptops_filter
   Scenario Outline: See laptops after selecting the Laptops category
-    Given I see the product "Samsung galaxy s6" on the page
-    And I see the product "Nexus 6" on the page
+    Given the catalog shows "Samsung galaxy s6"
+    And the catalog shows "Nexus 6"
     When I select the "Laptops" category
-    Then I stay on the home page
-    And I see the product "<product_name>" in the list
-    And the product "Nexus 6" should not be displayed in the catalog
+    Then the catalog displays the "CATEGORIES" heading
+    And the catalog shows "<product_name>"
+    And "Nexus 6" is absent from the catalog
 
     Examples:
       | product_name |
@@ -36,11 +36,11 @@ Feature: Demoblaze product filtering by category
 
   @demoblaze_monitors_filter
   Scenario Outline: See monitors after selecting the Monitors category
-    Given I see the product "Samsung galaxy s6" on the page
+    Given the catalog shows "Samsung galaxy s6"
     When I select the "Monitors" category
-    Then I stay on the home page
-    And I see the product "<product_name>" in the list
-    And the product "Samsung galaxy s6" should not be displayed in the catalog
+    Then the catalog displays the "CATEGORIES" heading
+    And the catalog shows "<product_name>"
+    And "Samsung galaxy s6" is absent from the catalog
 
     Examples:
       | product_name     |

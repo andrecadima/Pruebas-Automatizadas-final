@@ -1,30 +1,33 @@
 Feature: Demoblaze cart total validation
   As a shopper
-  I want to add multiple products to the cart
-  So that I can check the total price is calculated correctly
+  I want the cart to show the sum of the products I selected
+  So that I know how much I will pay
 
   Background:
-    Given I browse to Demoblaze page
-    And I start with an empty Demoblaze cart
+    Given I am on the Demoblaze home page
 
   @smoke @cart_total_validation @PEB-88
-  Scenario: Validate cart total with multiple products
-    When I add products with prices to the cart:
+  Scenario: Sum the prices of two products
+    When I add these products to the cart:
+      | Product           |
+      | Samsung galaxy s6 |
+      | Nexus 6           |
+    And I select "Cart" from the main menu
+    Then the cart lists these products and prices:
       | Product           | Price |
-      | Samsung galaxy s6 | 360   |
-      | Nexus 6           | 650   |
-    And I open the cart page
-    Then the cart total should be 1010
+      | Samsung galaxy s6 |   360 |
+      | Nexus 6           |   650 |
+    And the cart shows a total of 1010
 
   @cart_total_after_removal @PEB-89
-  Scenario: Recalculate the cart total after removing a product
-    Given I add products with prices to the cart:
+  Scenario: Recalculate the total after removing Nexus 6
+    Given the cart contains these products:
+      | Product           |
+      | Samsung galaxy s6 |
+      | Nexus 6           |
+    And the cart shows 1010 before removal
+    When I remove "Nexus 6" from the cart
+    Then the cart lists these products and prices:
       | Product           | Price |
-      | Samsung galaxy s6 | 360   |
-      | Nexus 6           | 650   |
-    And I open the cart page
-    And the cart total should be 1010
-    When I delete the product "Nexus 6" from the cart
-    Then I should not see the product "Nexus 6" in the cart
-    And I should see the product "Samsung galaxy s6" in the cart
-    And the cart total should be 360
+      | Samsung galaxy s6 |   360 |
+    And the cart shows a total of 360

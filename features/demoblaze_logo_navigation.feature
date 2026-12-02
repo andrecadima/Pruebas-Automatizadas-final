@@ -1,25 +1,30 @@
 Feature: Demoblaze logo navigation
-  As a user
-  I want to click on the logo from any page
-  So that I can return to the home page easily
+  As a shopper
+  I want the PRODUCT STORE logo to open the catalog
+  So that I can continue browsing from other pages
 
-Background:
-  Given I browse to Demoblaze page
+  Background:
+    Given I am on the Demoblaze home page
 
-@logo_navigation_from_cart
-Scenario: Click on logo returns to home page from Cart
-  Given I add the product "Samsung galaxy s6" to the cart
-  And I click on "Cart" option
-  And I should be on the cart page
-  When I click on the logo
-  Then I should be redirected to the home page
-  When I open the cart page
-  Then the cart should still contain the added items
+  @logo_navigation_from_cart
+  Scenario: Open the catalog using the logo from the cart
+    Given "Samsung galaxy s6" is in my cart
+    And the cart is open with "Samsung galaxy s6" in the product table
+    When I select the "PRODUCT STORE" logo
+    Then the catalog displays the "CATEGORIES" heading
+    And the catalog shows "Samsung galaxy s6"
 
-@logo_navigation_from_product_detail
-Scenario: Click on logo returns to home page from Product detail
-  Given I click on the "Samsung galaxy s6" product
-  And I should be on the product detail page for "Samsung galaxy s6"
-  When I click on the logo
-  Then I should be redirected to the home page
-  And the product detail page should be closed
+  @logo_navigation_from_cart
+  Scenario: Retain the cart item after using the logo to open the catalog
+    Given "Samsung galaxy s6" is in my cart
+    And the cart is open with "Samsung galaxy s6" in the product table
+    When I select the "PRODUCT STORE" logo
+    And I select "Cart" from the main menu
+    Then the cart lists "Samsung galaxy s6" at 360
+
+  @logo_navigation_from_product_detail
+  Scenario: Open the catalog using the logo from a product detail
+    Given the detail page for "Samsung galaxy s6" is open
+    When I select the "PRODUCT STORE" logo
+    Then the catalog displays the "CATEGORIES" heading
+    And the catalog shows "Samsung galaxy s6"

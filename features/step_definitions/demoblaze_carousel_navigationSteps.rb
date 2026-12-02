@@ -1,20 +1,29 @@
-Then('the carousel should be visible') do
-  page.assert_selector('#carouselExampleIndicators')
-end
-
-When(/^I click the (next|previous) carousel button$/) do |direction|
-  control, offset = direction == 'next' ? ['next', 1] : ['prev', -1]
+Given('the carousel is paused on {string}') do |slide|
   within('#carouselExampleIndicators') do
-    find('.carousel-item.active img').hover
-    images = all('.carousel-item img', minimum: 2, visible: :all).map { |image| image[:src] }
-    active_image = find('.carousel-item.active img')[:src]
-    @expected_carousel_image = images.fetch((images.index(active_image) + offset) % images.length)
-    find("a.carousel-control-#{control}").click
+    find('.carousel-item.active img') { |image| image[:alt] == slide }.hover
   end
 end
 
-Then('the carousel image should change') do
+When('I select slide {int} on the carousel') do |slide_number|
   within('#carouselExampleIndicators') do
-    page.assert_selector('.carousel-item.active img') { |image| image[:src] == @expected_carousel_image }
+    find("li[data-slide-to='#{slide_number - 1}']").click
+  end
+end
+
+When('I select {string} on the carousel') do |label|
+  control = {'Next' => 'next', 'Previous' => 'prev'}.fetch(label)
+  within('#carouselExampleIndicators') { find("a[data-slide='#{control}']").click }
+end
+
+When('I go back once {string} is visible on the carousel') do |slide|
+  within('#carouselExampleIndicators') do
+    find('.carousel-item.active img') { |image| image[:alt] == slide }
+    find('a[data-slide="prev"]').click
+  end
+end
+
+Then('the carousel displays {string}') do |slide|
+  within('#carouselExampleIndicators') do
+    page.assert_selector('.carousel-item.active img') { |image| image[:alt] == slide }
   end
 end

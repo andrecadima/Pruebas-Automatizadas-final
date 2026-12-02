@@ -1,16 +1,19 @@
-When('I add products with prices to the cart:') do |table|
-  table.hashes.each do |row|
-    product_name = row.fetch('Product')
-    product_price = row.fetch('Price')
-    add_catalog_product_to_cart(product_name) do
-      find('#tbodyid .price-container').assert_text(/\A\$#{Regexp.escape(product_price)}\b/)
-    end
-    click_store_menu('Cart')
-    assert_cart_contains(product_name)
-    open_store_home
-  end
+Given('the cart contains these products:') do |table|
+  add_catalog_products(table)
+  click_store_menu('Cart')
+  table.hashes.each { |row| cart_product_cell(row.fetch('Product')) }
 end
 
-Then('the cart total should be {int}') do |expected_total|
-  page.assert_selector('#totalp', exact_text: expected_total.to_s)
+Given('the cart shows {int} before removal') do |total|
+  find('#page-wrapper #totalp', exact_text: total.to_s)
+end
+
+Then('the cart lists these products and prices:') do |table|
+  entries = table.hashes
+  entries.each { |row| assert_cart_price(row.fetch('Product'), row.fetch('Price')) }
+  page.assert_selector('#page-wrapper tbody#tbodyid tr', count: entries.length)
+end
+
+Then('the cart shows a total of {int}') do |total|
+  page.assert_selector('#page-wrapper #totalp', exact_text: total.to_s)
 end

@@ -1,25 +1,30 @@
-Feature: Demoblaze negative purchase form validations
-              As a logged user
-              I want to test the purchase form with missing required fields
-  So that I can identify validation issues in the Place Order form
+Feature: Demoblaze required purchase fields
+  As a shopper
+  I want to know when an order is missing required information
+  So that I can correct the order before submitting it
 
-        Background:
-            Given I browse to Demoblaze page
-              And I am logged in with a new Demoblaze test account
-              And I start with an empty Demoblaze cart
+  Background:
+    Given I am on the Demoblaze home page
+    And I am signed in as a newly registered buyer with username prefix "qa_checkout_"
+    And "Samsung galaxy s6" is in my cart
 
-        @negative_purchase_validation
-        Scenario Outline: Attempt purchase with missing required field
-            Given I add "Samsung galaxy s6" to the cart for negative purchase test
-              And I open the cart page for negative purchase test
-              And the cart should display "Samsung galaxy s6" for negative purchase test
-              And I click the Place Order button for negative purchase test
-              And the purchase modal should be visible for negative purchase test
-             When I complete the negative purchase form leaving "<missing_field>" empty
-              And I confirm the purchase for negative purchase test
-             Then the system should handle the missing "<missing_field>" field in the purchase form
+  @negative_purchase_validation
+  Scenario Outline: Keep the order form open when <missing_field> is blank
+    Given the cart is open with "Samsung galaxy s6" in the product table
+    And the "Place order" form is open
+    When I enter these purchase details:
+      | Name        | <name>            |
+      | Country     | Bolivia           |
+      | City        | Cochabamba        |
+      | Credit Card | <card>            |
+      | Month       | 12                |
+      | Year        | 2026              |
+    And I submit the purchase
+    Then the browser alert says "Please fill out Name and Creditcard."
+    And the "Place order" form remains open with "<missing_field>" empty
+    And the purchase receipt is hidden
 
-        Examples:
-                  | missing_field |
-                  | Name          |
-                  | Credit Card   |
+    Examples:
+      | missing_field | name               | card             |
+      | Name          |                    | 1234567890123456 |
+      | Credit Card   | QA Negative Tester |                  |
