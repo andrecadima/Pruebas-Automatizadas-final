@@ -7,6 +7,11 @@ Given('the cart is open with {string} in the product table') do |product|
   cart_product_cell(product)
 end
 
+Given('the cart is open with no products') do
+  click_store_menu('Cart')
+  page.assert_no_selector('#tbodyid tr')
+end
+
 When('I reload the cart') do
   page.refresh
 end
