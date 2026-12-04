@@ -14,20 +14,38 @@ module DemoblazeTestAccounts
   end
 
   def register_test_account(prefix, password = SecureRandom.hex(16))
+    retries ||= 0
     username = "#{prefix}#{SecureRandom.hex(8)}"
     click_store_menu('Sign up')
     fill_account_form('Sign up', username, password)
-    accept_alert(/\ASign up successful\.\z/) { submit_account_form('Sign up') }
-    page.assert_no_selector('#signInModal')
+    accept_alert(/\ASign up successful\.\z/, wait: Capybara.default_max_wait_time) { submit_account_form('Sign up') }
+    page.assert_no_selector('#signInModal', wait: Capybara.default_max_wait_time)
     [username, password]
+  rescue Capybara::ModalNotFound, Capybara::ElementNotFound, Selenium::WebDriver::Error::UnhandledAlertError => e
+    if (retries += 1) <= 2
+      sleep 1
+      open_store_home
+      retry
+    else
+      raise e
+    end
   end
 
   def log_in_to_test_account(account)
+    retries ||= 0
     username, password = account
     click_store_menu('Log in')
     fill_account_form('Log in', username, password)
     submit_account_form('Log in')
-    find('nav.navbar #nameofuser', exact_text: "Welcome #{username}")
+    find('nav.navbar #nameofuser', exact_text: "Welcome #{username}", wait: Capybara.default_max_wait_time)
+  rescue Capybara::ElementNotFound, Selenium::WebDriver::Error::UnhandledAlertError => e
+    if (retries += 1) <= 2
+      sleep 1
+      open_store_home
+      retry
+    else
+      raise e
+    end
   end
 
   def fill_account_form(form_name, username, password)
