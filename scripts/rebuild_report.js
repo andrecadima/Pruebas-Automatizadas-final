@@ -7,15 +7,18 @@ function rebuildCucumberReport(cucumberHtmlPath, outputPath) {
 
   // Extract CUCUMBER_MESSAGES script block from raw Cucumber HTML
   const msgMatch = html.match(/<script>\s*(window\.CUCUMBER_MESSAGES\s*=\s*\[[\s\S]*?\]);\s*<\/script>/i);
-  const msgScript = msgMatch ? msgMatch[1].trim() : 'window.CUCUMBER_MESSAGES = [];';
+  const msgScript = (msgMatch ? msgMatch[1].trim() : 'window.CUCUMBER_MESSAGES = [];')
+    .replace(/<\/script/gi, '<\\/script');
 
   console.log('Extracted messages length:', msgScript.length);
 
   // Locate official Cucumber HTML formatter assets
   const assetPaths = [
+    process.env.CUCUMBER_FORMATTER_ASSETS,
+    'node_modules/@cucumber/html-formatter/dist/main.js',
     'C:\\Users\\Camila Carvajal\\.local\\share\\gem\\ruby\\3.4.0\\gems\\cucumber-html-formatter-24.4.0\\assets\\main.js',
     'C:\\Users\\Camila Carvajal\\.local\\share\\gem\\ruby\\3.4.0\\gems\\cucumber-html-formatter-21.15.1\\assets\\main.js'
-  ];
+  ].filter(Boolean);
 
   let mainJs = '';
   let css = '';
