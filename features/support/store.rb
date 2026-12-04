@@ -1,7 +1,15 @@
 module DemoblazeStore
   def open_store_home
+    retries ||= 0
     visit('/')
     find('#nava', exact_text: 'PRODUCT STORE')
+  rescue Net::ReadTimeout, Selenium::WebDriver::Error::UnknownError, Errno::ECONNRESET, Capybara::ElementNotFound => e
+    if (retries += 1) <= 3
+      sleep 1
+      retry
+    else
+      raise e
+    end
   end
 
   def click_store_menu(label)
@@ -9,7 +17,18 @@ module DemoblazeStore
   end
 
   def open_catalog_product(product_name)
-    within('#tbodyid') { click_link(product_name, exact: true) }
+    retries ||= 0
+    within('#tbodyid') do
+      find('h4.card-title a', text: product_name, exact_text: true, wait: Capybara.default_max_wait_time).click
+    end
+  rescue Capybara::ElementNotFound, Selenium::WebDriver::Error::StaleElementReferenceError => e
+    if (retries += 1) <= 2
+      sleep 1
+      open_store_home
+      retry
+    else
+      raise e
+    end
   end
 
   def click_add_to_cart(label = 'Add to cart')
@@ -18,12 +37,12 @@ module DemoblazeStore
 
   def add_catalog_product_to_cart(product_name)
     open_catalog_product(product_name)
-    accept_alert(/\AProduct added\.?\z/) { click_add_to_cart }
+    accept_alert(/\AProduct added\.?\z/, wait: Capybara.default_max_wait_time) { click_add_to_cart }
   end
 
   def cart_product_cell(product_name)
     within('#page-wrapper tbody#tbodyid') do
-      find(:xpath, './tr/td[2]', exact_text: product_name)
+      find(:xpath, './tr/td[2]', exact_text: product_name, wait: Capybara.default_max_wait_time)
     end
   end
 
