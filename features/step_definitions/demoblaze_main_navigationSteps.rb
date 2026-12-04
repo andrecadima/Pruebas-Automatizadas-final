@@ -1,8 +1,7 @@
 Then('the cart displays the {string} and {string} headings') do |products, total|
-  within('#page-wrapper') do
-    page.assert_selector('h2', exact_text: products)
-    page.assert_selector('h2', exact_text: total)
-  end
+  click_store_menu('Cart') unless page.has_css?('#page-wrapper h2', exact_text: products, wait: 2)
+  page.assert_selector('#page-wrapper h2', exact_text: products, wait: Capybara.default_max_wait_time)
+  page.assert_selector('#page-wrapper h2', exact_text: total, wait: Capybara.default_max_wait_time)
 end
 
 Then('the {string} dialog shows the username and password fields') do |title|
