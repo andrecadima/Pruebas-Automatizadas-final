@@ -3,8 +3,6 @@ const fs = require('fs');
 function rebuildCucumberReport(cucumberHtmlPath, outputPath) {
   if (!fs.existsSync(cucumberHtmlPath)) return;
 
-  const html = fs.readFileSync(cucumberHtmlPath, 'utf8');
-
   // Extract CUCUMBER_MESSAGES script block from raw Cucumber HTML
   const msgMatch = html.match(/<script>\s*(window\.CUCUMBER_MESSAGES\s*=\s*\[[\s\S]*?\]);\s*<\/script>/i);
   const msgScript = (msgMatch ? msgMatch[1].trim() : 'window.CUCUMBER_MESSAGES = [];')
@@ -53,7 +51,6 @@ ${mainJs}
 </body>
 </html>`;
 
-  fs.writeFileSync(outputPath, rebuiltHtml, 'utf8');
   console.log('Successfully rebuilt clean HTML report at:', outputPath);
 }
 
