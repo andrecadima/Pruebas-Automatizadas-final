@@ -5,8 +5,6 @@ Feature: Demoblaze required purchase fields and empty cart validations
 
   Background:
     Given I am on the Demoblaze home page
-    And I am signed in as a newly registered buyer with username prefix "qa_checkout_"
-    And "Samsung galaxy s6" is in my cart
 
 
   @negative_purchase_validation
