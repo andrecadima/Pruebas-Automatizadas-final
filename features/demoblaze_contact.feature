@@ -16,7 +16,7 @@ Feature: Demoblaze Contact form
     When I send the contact message
     Then the browser alert says "Thanks for the message!!"
 
-  @smoke @smoke_test_contact_bug_report
+  @smoke @smoke_test_contact_bug_report @demo
   Scenario Outline: Keep contact details when reopening the form
     Given I entered these contact details:
       | Email | qa.contact@example.test |

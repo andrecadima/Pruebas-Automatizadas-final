@@ -37,6 +37,7 @@ module DemoblazeStore
 
   def add_catalog_product_to_cart(product_name)
     open_catalog_product(product_name)
+    pause_for_demo
     accept_alert(/\AProduct added\.?\z/, wait: Capybara.default_max_wait_time) { click_add_to_cart }
   end
 
