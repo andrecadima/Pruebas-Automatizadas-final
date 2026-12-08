@@ -38,7 +38,7 @@ bundle install
 
 Selenium Manager localiza Chrome y descarga el ChromeDriver compatible cuando hace falta. Puedes copiar `.env.example` a `.env` para ejecutar con la ventana visible (`HEADLESS=0`) o indicar tu propio `CHROMEDRIVER_PATH`.
 
-Las pruebas de autenticación crean cuentas ficticias por defecto. Si defines `DEMOBLAZE_USER` y `DEMOBLAZE_PASSWORD` para una cuenta de prueba existente, la suite la usa para los escenarios de inicio y cierre de sesión. Los escenarios de compra siempre crean una cuenta propia.
+Las pruebas de autenticación crean cuentas ficticias por defecto. Si defines `DEMOBLAZE_USER` y `DEMOBLAZE_PASSWORD` para una cuenta de prueba existente, la suite la usa para los escenarios de inicio y cierre de sesión. Los escenarios de compra que requieren sesión crean una cuenta propia.
 
 ## Ejecución
 
@@ -70,6 +70,45 @@ El reporte de entrega del Smoke Test del Grupo 5 se genera desde la raíz del re
 ```bash
 bundle exec cucumber --no-profile --publish-quiet --tags "@smoke" --format progress --format html --out reports/smoke-grupo5.html
 ```
+
+## Demo presencial
+
+| Escenario | Qué mostrar en la grabación | Criterios de la rúbrica |
+| --- | --- | --- |
+| [Registro](features/demoblaze_account.feature) | El formulario recibe un usuario con prefijo `qa_signup_` y DemoBlaze muestra `Sign up successful.` | `Background`, hook `Before('@unique_signup')` y alerta exacta. |
+| [Contact](features/demoblaze_contact.feature) | El nombre y el correo permanecen al cerrar y reabrir el formulario. | `Scenario Outline`, dos filas de `Examples` para `Close` y `X`, y tablas con los valores iniciales y esperados. |
+| [Compra de dos productos](features/demoblaze_checkout.feature) | El carrito muestra Samsung galaxy s6 por 360 y Nexus 6 por 650. El recibo confirma 1010 USD, el cliente de prueba y el número de pedido. | Tablas de productos y datos de compra, XPath para verificar el precio en su fila y CSS para validar el título exacto del recibo. |
+
+Ejecuta desde la raíz del repositorio en PowerShell. El perfil `demo` selecciona los tres escenarios y genera `reports/demo.html`. Contact ejecuta sus dos ejemplos, así que el reporte muestra cuatro casos.
+
+```powershell
+$env:HEADLESS = '0'
+$env:DEMO_PAUSE_SECONDS = '2.5'
+bundle exec cucumber --profile demo
+```
+
+Para grabar clips de unos 10 segundos, ejecuta un comando por grabación. En Contact, la línea 32 selecciona solo el ejemplo `Close`. En compra, conserva el tramo desde que se ven los dos productos en el carrito hasta que se muestra el recibo.
+
+```powershell
+$env:HEADLESS = '0'
+$env:DEMO_PAUSE_SECONDS = '0.65'
+$env:DEMO_FINAL_SECONDS = '2'
+
+# Clip 1. Registro
+bundle exec cucumber --tags '@demoblaze_signup'
+
+# Clip 2. Contact
+bundle exec cucumber features/demoblaze_contact.feature:32
+
+# Clip 3. Compra como invitado
+$env:DEMO_PAUSE_SECONDS = '0.45'
+$env:DEMO_FINAL_SECONDS = '4'
+bundle exec cucumber --tags '@demo_purchase'
+```
+
+`DEMO_PAUSE_SECONDS` activa y controla la pausa entre pasos. `DEMO_FINAL_SECONDS` permite ajustar cuánto se mantiene abierta la última vista. El clip de compra deja visible el carrito un segundo extra para leer las dos filas. La carga de DemoBlaze influye en la duración de cada clip.
+
+Para clips adicionales, las mismas pausas se aplican al avance de las imágenes destacadas (`@carousel_next`) y al recálculo del carrito al eliminar Nexus 6 (`@cart_total_after_removal`). Selecciona cada escenario por su etiqueta.
 
 ## Estructura
 
