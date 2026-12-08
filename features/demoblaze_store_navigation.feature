@@ -74,7 +74,7 @@ Feature: Navigate the DemoBlaze store
       When I select image 3 using the indicators below the featured images
       Then I see the "iPhone" image in the featured area
 
-    @smoke @carousel_next
+    @smoke @carousel_next @demo_extra
     Scenario: See the Nexus image after the Samsung image
       When I click the right arrow beside the featured images
       Then I see the "Nexus" image in the featured area

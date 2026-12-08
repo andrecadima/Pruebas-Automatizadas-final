@@ -59,7 +59,7 @@ Feature: Manage my DemoBlaze shopping cart
         | Nexus 6           |   650 |
       And the cart shows a total of 1010
 
-    @cart_total_after_removal @PEB-89
+    @cart_total_after_removal @PEB-89 @demo_extra
     Scenario: Recalculate the total after removing Nexus 6
       Given the cart contains these products:
         | Product           |
