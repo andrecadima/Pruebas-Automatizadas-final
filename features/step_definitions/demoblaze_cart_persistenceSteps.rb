@@ -15,6 +15,10 @@ When('I reload the cart') do
   page.refresh
 end
 
+Then('I see {string} in my cart with a price of {int}') do |product, price|
+  assert_cart_price(product, price)
+end
+
 Then('the cart lists {string} at {int}') do |product, price|
   assert_cart_price(product, price)
 end
