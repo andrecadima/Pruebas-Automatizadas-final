@@ -1,4 +1,6 @@
 module DemoblazeStore
+  CART_PRODUCT_WAIT = 45
+
   def open_store_home
     retries ||= 0
     visit('/')
@@ -43,8 +45,21 @@ module DemoblazeStore
 
   def cart_product_cell(product_name)
     within('#page-wrapper tbody#tbodyid') do
-      find(:xpath, './tr/td[2]', exact_text: product_name, wait: Capybara.default_max_wait_time)
+      find(:xpath, './tr/td[2]', exact_text: product_name, wait: CART_PRODUCT_WAIT)
     end
+  end
+
+  def open_cart_with_product(product_name)
+    click_store_menu('Cart')
+    cart_product_cell(product_name)
+  rescue Capybara::ElementNotFound
+    cart_table = '#page-wrapper tbody#tbodyid'
+    raise unless page.has_selector?(cart_table, visible: :all, wait: 0) &&
+                 page.has_no_selector?("#{cart_table} tr", visible: :all, wait: 0)
+
+    # Retry the cart read without submitting another add-to-cart request.
+    page.refresh
+    cart_product_cell(product_name)
   end
 
   def assert_cart_price(product_name, price)

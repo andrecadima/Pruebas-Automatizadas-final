@@ -3,8 +3,7 @@ Given('{string} is in my cart') do |product|
 end
 
 Given('the cart is open with {string} in the product table') do |product|
-  click_store_menu('Cart')
-  cart_product_cell(product)
+  open_cart_with_product(product)
 end
 
 Given('the cart is open with no products') do
