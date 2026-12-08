@@ -48,7 +48,7 @@ Las pruebas de autenticación crean cuentas ficticias por defecto. Si defines `D
 | Regresión completa | `bundle exec cucumber --profile regression` | `reports/regression.html` |
 | Validación de pasos de Gherkin | `bundle exec cucumber --dry-run` | Consola |
 
-El perfil `smoke` ejecuta los escenarios etiquetados con `@smoke`. Incluye inicio de sesión, filtros y paginación, carrito, compra y comprobaciones de la página de inicio. Para ejecutar un archivo por separado, usa `bundle exec cucumber features/demoblaze_purchase.feature`.
+El perfil `smoke` ejecuta los escenarios etiquetados con `@smoke`. Incluye inicio de sesión, filtros y paginación, carrito, compra y comprobaciones de la página de inicio. Para ejecutar un archivo por separado, usa `bundle exec cucumber features/demoblaze_checkout.feature`.
 
 Cuando falla un escenario, la suite intenta guardar una captura y el HTML de la página en `reports/`. El escenario de contacto con etiqueta `@known_defect` reproduce que Demoblaze confirma el envío de un formulario vacío.
 
@@ -73,6 +73,17 @@ bundle exec cucumber --no-profile --publish-quiet --format progress --format htm
 
 ## Estructura
 
-- `features/*.feature` contiene los escenarios de negocio en Gherkin.
+Los archivos `.feature` se organizan por funcionalidad. Las reglas agrupan comportamientos relacionados dentro del mismo archivo.
+
+| Funcionalidad | Archivo |
+| --- | --- |
+| Cuenta | [demoblaze_account.feature](features/demoblaze_account.feature) |
+| Navegación de la tienda | [demoblaze_store_navigation.feature](features/demoblaze_store_navigation.feature) |
+| Catálogo | [demoblaze_catalog.feature](features/demoblaze_catalog.feature) |
+| Carrito | [demoblaze_cart.feature](features/demoblaze_cart.feature) |
+| Compra | [demoblaze_checkout.feature](features/demoblaze_checkout.feature) |
+| Contacto | [demoblaze_contact.feature](features/demoblaze_contact.feature) |
+| About us | [demoblaze_about_us.feature](features/demoblaze_about_us.feature) |
+
 - `features/step_definitions/` implementa los pasos con Capybara.
 - `features/support/` configura el navegador, el aislamiento por escenario y las cuentas de prueba.
