@@ -53,6 +53,27 @@ Feature: Place an order on DemoBlaze
       And I see "Samsung galaxy s6" in my cart with a price of 360
       And the cart shows a total of 360
 
+    @demo @demo_purchase
+    Scenario: Purchase Samsung galaxy s6 and Nexus 6 as a guest
+      Given the cart is ready for checkout with these products and prices:
+        | Product           | Price |
+        | Samsung galaxy s6 |   360 |
+        | Nexus 6           |   650 |
+      And the cart shows 1010 before checkout
+      When I open the Place Order form
+      And I enter these purchase details:
+        | Name        | QA Test Buyer    |
+        | Country     | Bolivia          |
+        | City        | Cochabamba       |
+        | Credit Card | 1234567890123456 |
+        | Month       | 12               |
+        | Year        | 2026             |
+      And I submit the purchase
+      Then the order confirmation title is "Thank you for your purchase!"
+      And the receipt shows an amount of 1010 USD
+      And the receipt shows the customer "QA Test Buyer"
+      And the receipt includes a numeric order ID
+
   Rule: Receipts show the buyer details entered at checkout
 
     Background:
