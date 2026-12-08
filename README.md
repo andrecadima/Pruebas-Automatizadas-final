@@ -65,10 +65,10 @@ En el Checkpoint #2, la regresión en Chrome registró **57 casos y 317 pasos ap
 | Validaciones observables | El login compara el saludo con el usuario de prueba. El carrito relaciona nombre y precio en la misma fila. La compra verifica el importe, el cliente y un ID numérico de pedido. Al cerrar el recibo, la página muestra los encabezados `Products` y `Total`. |
 | CSS y XPath | CSS acota las comprobaciones a paneles concretos. XPath ubica el enlace de bienvenida del menú y permite buscar el precio dentro de la fila del producto esperado. |
 
-El reporte de entrega del grupo 5 se genera desde la raíz del repositorio con este comando. Incluye toda la regresión.
+El reporte de entrega del Smoke Test del Grupo 5 se genera desde la raíz del repositorio.
 
 ```bash
-bundle exec cucumber --no-profile --publish-quiet --format progress --format html --out reports/smoke_report-grupo5.html
+bundle exec cucumber --no-profile --publish-quiet --tags "@smoke" --format progress --format html --out reports/smoke-grupo5.html
 ```
 
 ## Estructura
