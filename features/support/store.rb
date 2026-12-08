@@ -67,6 +67,12 @@ module DemoblazeStore
     row.assert_selector(:xpath, './td[3]', exact_text: price.to_s)
   end
 
+  def assert_cart_products_and_prices(table)
+    entries = table.hashes
+    entries.each { |row| assert_cart_price(row.fetch('Product'), row.fetch('Price')) }
+    page.assert_selector('#page-wrapper tbody#tbodyid tr', count: entries.length)
+  end
+
   def add_catalog_products(table)
     table.hashes.each do |row|
       add_catalog_product_to_cart(row.fetch('Product'))

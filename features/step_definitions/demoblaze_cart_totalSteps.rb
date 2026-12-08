@@ -9,9 +9,7 @@ Given('the cart shows {int} before removal') do |total|
 end
 
 Then('the cart lists these products and prices:') do |table|
-  entries = table.hashes
-  entries.each { |row| assert_cart_price(row.fetch('Product'), row.fetch('Price')) }
-  page.assert_selector('#page-wrapper tbody#tbodyid tr', count: entries.length)
+  assert_cart_products_and_prices(table)
 end
 
 Then('the cart shows a total of {int}') do |total|
