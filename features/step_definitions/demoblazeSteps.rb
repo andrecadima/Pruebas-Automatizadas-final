@@ -10,14 +10,15 @@ Then('the browser alert says {string}') do |expected_message|
   accept_alert(/\A#{Regexp.escape(expected_message)}\z/) {}
 end
 
-Given('an unused username with prefix {string} is reserved for this scenario') do |prefix|
-  raise 'The @unique_signup hook did not reserve a username suffix' unless @signup_suffix
-
-  @signup_username = "#{prefix}#{@signup_suffix}"
+Given('I have opened the Sign up form') do
+  click_store_menu('Sign up')
+  find_open_modal('#signInModal')
 end
 
-When('I enter the reserved username and password {string} in the Sign up form') do |password|
-  fill_account_form('Sign up', @signup_username, password)
+When('I enter a new username and a valid password') do
+  raise 'The @unique_signup hook did not generate a username' unless @signup_username
+
+  fill_account_form('Sign up', @signup_username, 'QaSignup123!')
 end
 
 When('I submit the {string} form') do |form_name|

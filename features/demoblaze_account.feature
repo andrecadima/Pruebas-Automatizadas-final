@@ -1,4 +1,4 @@
-Feature: Demoblaze user registration, login and logout
+Feature: Manage my DemoBlaze account
   As a shopper
   I want to create an account, log in and log out
   So that I can manage access to my account
@@ -6,11 +6,10 @@ Feature: Demoblaze user registration, login and logout
   Background:
     Given I am on the Demoblaze home page
 
-  @demoblaze_signup @unique_signup
-  Scenario: Register a shopper with an unused username
-    Given an unused username with prefix "qa_signup_" is reserved for this scenario
-    When I select "Sign up" from the main menu
-    And I enter the reserved username and password "QaSignup123!" in the Sign up form
+  @demoblaze_signup @unique_signup @demo
+  Scenario: Create a new shopper account
+    Given I have opened the Sign up form
+    When I enter a new username and a valid password
     And I submit the "Sign up" form
     Then the browser alert says "Sign up successful."
     And the "Sign up" dialog is hidden

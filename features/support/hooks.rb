@@ -9,7 +9,7 @@ ensure
 end
 
 Before('@unique_signup') do
-  @signup_suffix = SecureRandom.hex(8)
+  @signup_username = "qa_signup_#{SecureRandom.hex(8)}"
 end
 
 After do |scenario|
