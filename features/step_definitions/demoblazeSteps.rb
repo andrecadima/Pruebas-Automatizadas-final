@@ -50,6 +50,17 @@ When('I enter username {string} and password {string} in the Log in form') do |u
   fill_account_form('Log in', username, password)
 end
 
+When('I enter username {string} and password {string} to log in') do |username, password|
+  @home_page ||= HomePage.new
+  @login_modal = @home_page.open_login_modal
+  @login_modal.login_as(username, password)
+end
+
+Then('the homepage displays the shopper welcome greeting {string}') do |greeting|
+  @home_page ||= HomePage.new
+  expect(@home_page).to have_user_greeting(greeting)
+end
+
 Then('the menu greets the signed-in shopper with {string}') do |greeting|
   within('nav.navbar') do
     page.assert_selector(:xpath, './/a[@id="nameofuser"]', exact_text: "#{greeting} #{@login_account.first}")

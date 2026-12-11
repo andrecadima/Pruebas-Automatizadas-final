@@ -44,3 +44,8 @@ Feature: Manage my DemoBlaze account
     And I submit the "Log in" form
     Then the browser alert says "Please fill out Username and Password."
     And the main menu no longer shows the shopper's welcome message
+
+  @pom @smoke
+  Scenario: Successful login using Page Object Model
+    When I enter username "qa_login_user" and password "QaLogin123!" to log in
+    Then the homepage displays the shopper welcome greeting "Welcome"
